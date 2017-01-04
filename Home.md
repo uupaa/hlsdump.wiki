@@ -7,7 +7,7 @@ hlsdump は HLS ストリームをローカルにファイルとして保存し�
 
 ## Electron
 
-コマンドラインから `$ npm run el` をタイプすることで Electron 用のフロントエンドが起動します。
+コマンドラインから `$ npm run el` とタイプすることで Electron 用のフロントエンドが起動します。
 
 playlist(m3u8)やmedia segment(ts)ファイルの保存と、aac, mp4, pcm 化したファイルも同時に保存することができます。
 
@@ -17,7 +17,7 @@ playlist(m3u8)やmedia segment(ts)ファイルの保存と、aac, mp4, pcm 化�
 ## Node.js
 
 
-コマンドラインから `$ node index.js --help` をタイプすることでヘルプを表示します。Electron と同様のオプションを利用できます。
+コマンドラインから `$ node index.js --help` とタイプすることでヘルプを表示します。Electron と同様のオプションを利用できます。
 
 ```
     Usage:
@@ -38,7 +38,7 @@ playlist(m3u8)やmedia segment(ts)ファイルの保存と、aac, mp4, pcm 化�
 
 ## Browser
 
-コマンドラインから `$ npm run browser` をタイプすることで ブラウザが起動しフロントエンドページを表示します。
+コマンドラインから `$ npm run browser` とタイプすることで ブラウザが起動しフロントエンドページを表示します。
 
 ブラウザの制限により各種ファイルの保存はできません。動作確認は Chrome で行っています。
 
