@@ -25,7 +25,9 @@ playlist(playlist.m3u8) や media segment(*.ts) の保存と、 ts を dumux し
 
 ![](https://gyazo.com/d1f1537c06760cbabf48b18f26dd775d.png)
 
-作成した連番のファイルを結合するには [ffmpeg を利用してください](http://qiita.com/uupaa/items/c76c76cb149470bf89f2)。
+tsファイルは連番で作成されます。
+
+[作成された連番のファイルの結合や抜き出しは ffmpeg をご利用ください](http://qiita.com/uupaa/items/c76c76cb149470bf89f2)。
 
 ### Node.js
 
