@@ -21,10 +21,11 @@ Chrome ではブラウザの制限によりローカルにファイルを保存�
 
 コマンドラインから `$ npm run el` とタイプすることで Electron 用のフロントエンドが起動します。
 
-playlist(m3u8)やmedia segment(ts)ファイルの保存と、aac, mp4, pcm 化したファイルも同時に保存することができます。
+playlist(playlist.m3u8) や media segment(*.ts) の保存と、 ts を dumux し作成した aac, mp4, pcm ファイルも作成します。
 
 ![](https://gyazo.com/d1f1537c06760cbabf48b18f26dd775d.png)
 
+作成した連番のファイルを結合するには [ffmpeg を利用してください](http://qiita.com/uupaa/items/c76c76cb149470bf89f2)。
 
 ### Node.js
 
@@ -60,7 +61,7 @@ playlist(m3u8)やmedia segment(ts)ファイルの保存と、aac, mp4, pcm 化�
 保存したストリームを再現するには、 `node index.js -s -p 8888` でサーバを起動し、ブラウザ 又は Electron で `http://localhost:8888/<ストリーを保存したディレクトリ>/playlist.m3u8` にアクセスします。
 
 - `-t` で再生開始時間を指定できます
-- `-l` でループ再生します。一度 playlist が 404 になった後でサーバ内部の再生時間がリセットされ、先頭(または -t で指定した時間)から再生が開始します
+- `-l` でループ再生します。一度 playlist が 404 になった後でサーバ内部の再生時間がリセットされ、先頭(または -t で指定した時間)から再生が始まります
 
 ## Browser
 
