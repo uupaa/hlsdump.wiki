@@ -1,11 +1,23 @@
 
 hlsdump は HLS ストリームをローカルにファイルとして保存し、再現するための開発者向けツールです。
 
-このツールは Video Player で上手く再生できないストリームを調査し改善するといった目的で利用できます。当然ではありますが、**著作権者に無断でコンテンツを保存する目的での利用は禁止します。**
+- Live と VOD の両方のストリームに対応しています
+- 上手く再生できないストリームを一時的に保存し、調査と不具合再現を行う事ができます
+- **著作権に配慮してご利用ください**
 
-利用には node.js, npm, WebModule, Electron のインストールと設定が必要です。Electron, node.js, Chrome で動作します。
+## 必要なソフトウェア
 
-## Electron
+- node.js and npm
+- WebModule
+- Electron 
+
+## 動作環境
+
+Electron, node.js, Chrome で動作します。
+
+Chrome ではブラウザの制限によりローカルにファイルを保存することができませんが、ストリームの動作確認ができます。
+
+### Electron 
 
 コマンドラインから `$ npm run el` とタイプすることで Electron 用のフロントエンドが起動します。
 
@@ -14,20 +26,25 @@ playlist(m3u8)やmedia segment(ts)ファイルの保存と、aac, mp4, pcm 化�
 ![](https://gyazo.com/d1f1537c06760cbabf48b18f26dd775d.png)
 
 
-## Node.js
+### Node.js
 
 
-コマンドラインから `$ node index.js --help` とタイプすることでヘルプを表示します。Electron と同様のオプションを利用できます。
+コマンドラインから `$ node index.js --help` とタイプすることでヘルプを表示します。
 
 ```
     Usage:
-        node index.js [-h or --help]
-                      [-v or --verbose]
-                      [-d output-dir]
-                      [-aac]
-                      [-mp4]
-                      [-pcm]
-                      playlist.m3u8      # http://example.com/playlist.m3u8
+        Dump(store hls files to local):
+            node index.js [-h or --help]            # show help
+                          [-v or --verbose]         # verbose mode
+                          [-d or --dir output-dir]  # output dir
+                          [-aac]                    # create aac files
+                          [-mp4]                    # create mp4 files
+                          [-pcm]                    # create pcm files
+                          playlist.m3u8             # dump target playlist eg: http://example.com/playlist.m3u8
+
+        Server(reproduce hls file):
+            node index.js [-s or --server]          # run hls server
+                          [-p or --port number]     # port number. default 8888
 
     Example:
         node index.js https://devimages.apple.com.edgekey.net/streaming/examples/bipbop_4x3/bipbop_4x3_variant.m3u8
@@ -36,10 +53,14 @@ playlist(m3u8)やmedia segment(ts)ファイルの保存と、aac, mp4, pcm 化�
         https://github.com/uupaa/hlsdump/wiki/
 ```
 
+`node index.js <playlist.m3u8>` で HLS ストリームをローカルに保存できます。ストリームの保存先は `-d <output-dir>` で指定します。
+
+保存したストリームを再現するには、 `node index.js -s -p 8888` でサーバを起動し、ブラウザ 又は Electron から `http://localhost:8888/<ストリーを保存したディレクトリ>/playlist.m3u8` でアクセスできます
+
 ## Browser
 
-コマンドラインから `$ npm run browser` とタイプすることで ブラウザが起動しフロントエンドページを表示します。
+コマンドラインから `$ npm run browser` とタイプすることで ブラウザが起動します。
 
-ブラウザの制限により各種ファイルの保存はできません。動作確認は Chrome で行っています。
+ブラウザの制限により各種ファイルの保存はできません。 動作確認は Chrome で行っています。
 
 
