@@ -65,7 +65,7 @@ playlist(playlist.m3u8) や media segment(*.ts) の保存と、 ts を dumux し
 
 ## Browser
 
-コマンドラインから `$ npm run browser` とタイプすることで ブラウザが起動します。
+コマンドラインから `$ npm run browser` とタイプすることで ブラウザを起動します。
 
 ブラウザの制限により各種ファイルの保存はできません。 動作確認は Chrome で行っています。
 
